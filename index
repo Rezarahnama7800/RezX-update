@@ -1,159 +1,489 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050505">
-<title>REZX</title>
-<style>
-:root{--bg:#050505;--line:#252525;--white:#f5f5f5;--muted:#777}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;direction:rtl}
-body{background:var(--bg);color:var(--white);font-family:Tahoma,Arial,sans-serif;overflow-x:hidden;direction:rtl}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(circle at 20% 15%,#151515 0,transparent 32%),radial-gradient(circle at 80% 75%,#101010 0,transparent 28%)}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.025;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:80px 80px}
-.hero{min-height:100vh;padding:100px 8% 145px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;direction:rtl}
-.hero-title{font:900 clamp(85px,20vw,260px)/.78 Arial,sans-serif;letter-spacing:-12px;direction:ltr;unicode-bidi:isolate;background:linear-gradient(105deg,#555,#fff 45%,#777 70%,#eee);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-actions{margin-top:55px;display:flex;flex-direction:column;align-items:center;gap:14px;direction:rtl;width:min(560px,92vw)}
-.action-button{position:relative;isolation:isolate;overflow:hidden;width:230px;min-height:46px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2);color:#ccc;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.012));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 8px 30px rgba(0,0,0,.25);text-decoration:none;cursor:pointer;font:15px Tahoma,Arial,sans-serif;letter-spacing:.5px;direction:rtl;transition:color .35s,border-color .35s,background .35s,box-shadow .35s,transform .35s;animation:buttonReveal .9s .2s both}
-.action-button::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 20%,rgba(255,255,255,.13) 50%,transparent 80%);transform:translateX(-120%);transition:transform .7s}
-.action-button:hover{color:#fff;border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.07);box-shadow:0 12px 35px rgba(0,0,0,.4),0 0 22px rgba(255,255,255,.055);transform:translateY(-3px)}
-.action-button:hover::before{transform:translateX(120%)}
-.menu-panel{width:min(520px,90vw);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:0;opacity:0;overflow:hidden;transform:translateY(15px);pointer-events:none;direction:rtl;transition:max-height .45s,opacity .35s,transform .4s}
-.menu-panel.open{max-height:190px;opacity:1;transform:translateY(0);pointer-events:auto}
-.menu-panel.products{grid-template-columns:1fr}
-.menu-option{min-width:0;min-height:85px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:12px 8px;border:1px solid rgba(255,255,255,.15);background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.01));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#bbb;text-decoration:none;text-align:center;transition:color .3s,border-color .3s,background .3s,transform .3s,box-shadow .3s}
-.menu-option:hover{color:#fff;border-color:rgba(255,255,255,.55);background:rgba(255,255,255,.07);transform:translateY(-4px);box-shadow:0 8px 25px rgba(0,0,0,.3)}
-.menu-option strong{font:15px Tahoma,Arial,sans-serif}
-.menu-option small{font:9px Tahoma,Arial,sans-serif;color:#777}
-.menu-option .cross{font:27px Arial,sans-serif;color:#888;direction:ltr}
-.menu-caption{width:min(520px,90vw);font-size:10px;color:#666;margin:2px 0 0}
-.contact-links{position:absolute;bottom:65px;left:0;width:100%;display:flex;gap:15px;flex-wrap:wrap;justify-content:center;align-items:center;direction:rtl}
-.contact-links a{position:relative;isolation:isolate;overflow:hidden;min-width:0;padding:10px 15px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(135deg,rgba(255,255,255,.055),rgba(255,255,255,.008));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#888;text-decoration:none;font:11px Tahoma,Arial,sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:color .35s,border-color .35s,background .35s,box-shadow .35s,transform .35s;animation:contactReveal .8s both}
-.contact-links a:nth-child(1){animation-delay:.35s}.contact-links a:nth-child(2){animation-delay:.5s}.contact-links a:nth-child(3){animation-delay:.65s}
-.contact-links a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent,rgba(255,255,255,.1),transparent);transform:translateX(-120%);transition:transform .7s}
-.contact-links a:hover{color:#fff;border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.065);box-shadow:0 8px 25px rgba(0,0,0,.3),0 0 18px rgba(255,255,255,.035);transform:translateY(-3px)}
-.contact-links a:hover::before{transform:translateX(120%)}
-@keyframes buttonReveal{from{opacity:0;transform:translateY(15px);filter:blur(5px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-@keyframes contactReveal{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
-.page-transition{position:fixed;inset:0;z-index:99999;pointer-events:none;opacity:0;visibility:hidden;overflow:hidden;background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.12),transparent 35%),#030303}
-.page-transition::before{content:"";position:absolute;top:-30%;left:-80%;width:45%;height:160%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.025) 25%,rgba(255,255,255,.8) 50%,rgba(255,255,255,.08) 75%,transparent);filter:blur(8px)}
-.page-transition::after{content:"";position:absolute;inset:0;opacity:0;background:radial-gradient(circle at center,transparent 0,rgba(0,0,0,.3) 35%,#000 100%)}
-.page-transition.is-entering{visibility:visible;animation:rezxEnter .95s cubic-bezier(.76,0,.24,1) forwards}
-.page-transition.is-entering::before{animation:rezxLight .95s cubic-bezier(.65,0,.25,1) forwards}
-.page-transition.is-entering::after{animation:rezxVignette .95s ease forwards}
-.page-transition.is-leaving{visibility:visible;animation:rezxExit .65s cubic-bezier(.7,0,.2,1) forwards}
-.page-transition.is-leaving::before{animation:rezxLight .65s cubic-bezier(.65,0,.25,1) forwards}
-.page-transition.is-leaving::after{animation:rezxVignette .65s ease forwards}
-@keyframes rezxEnter{from{opacity:1}to{opacity:0}}
-@keyframes rezxExit{from{opacity:0}to{opacity:1}}
-@keyframes rezxLight{from{left:-80%}to{left:140%}}
-@keyframes rezxVignette{0%{opacity:.15}50%{opacity:.8}100%{opacity:0}}
-@media(max-width:700px){
- .hero{padding-top:90px;padding-bottom:170px}
- .hero-title{letter-spacing:-7px}
- .menu-panel{width:min(350px,90vw);gap:7px}
- .menu-option{min-height:75px;padding:8px 5px}
- .menu-option strong{font-size:12px}.menu-option small{font-size:7px}
- .menu-panel.products{grid-template-columns:1fr}
- .contact-links{bottom:65px;gap:7px}
- .contact-links a{padding:9px 11px;font-size:12px}
- .page-transition::before{width:65%;filter:blur(12px)}
-}
-@media(prefers-reduced-motion:reduce){
- .action-button,.contact-links a{animation:none}
- .page-transition{display:none}
- *,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}
-}
-</style>
-</head>
-<body>
-<div class="page-transition" id="pageTransition"></div>
-<main class="hero" id="home">
-  <h1 class="hero-title">REZX</h1>
-  <div class="hero-actions">
-    <button type="button" class="action-button" id="financialButton" aria-expanded="false" aria-controls="divisionMenu">مدیریت مالی</button>
-    <div class="menu-panel" id="divisionMenu">
-      <a href="trading.html" class="menu-option"><strong>معامله‌گری</strong><small>۰۱ / بازار</small></a>
-      <a href="finance-02.html" class="menu-option"><span class="cross">×</span><small>۰۲ / بخش دوم</small></a>
-      <a href="finance-03.html" class="menu-option"><span class="cross">×</span><small>۰۳ / بخش سوم</small></a>
-    </div>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
 
-    <button type="button" class="action-button" id="productsButton" aria-expanded="false" aria-controls="productsMenu">محصولات REZX</button>
-    <div class="menu-panel products" id="productsMenu">
-      <a href="https://rezarahnama7800.github.io/rx-konkur/" class="menu-option" id="konkurLink">
-        <strong>RX KONKUR</strong>
-        <small>پلنر هوشمند برنامه‌ریزی و تحلیل مطالعه</small>
-      </a>
-    </div>
-    <p class="menu-caption">محصولات و ابزارهای دیجیتال مجموعه REZX</p>
-  </div>
-  <div class="contact-links" id="contact">
-    <a href="#" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
-    <a href="#" target="_blank" rel="noopener noreferrer">تلگرام</a>
-    <a href="mailto:your@email.com">ایمیل</a>
-  </div>
-</main>
-<script>
-const financialButton=document.getElementById("financialButton");
-const divisionMenu=document.getElementById("divisionMenu");
-const productsButton=document.getElementById("productsButton");
-const productsMenu=document.getElementById("productsMenu");
+  <title>REZX | قدرت در جریانه</title>
+  <meta name="description" content="REZX؛ تفکر متفاوت، ساختن آینده و حرکت فراتر از محدودیت‌ها.">
 
-financialButton.addEventListener("click",()=>{
-  const open=divisionMenu.classList.toggle("open");
-  financialButton.setAttribute("aria-expanded",String(open));
-  if(open){
-    productsMenu.classList.remove("open");
-    productsButton.setAttribute("aria-expanded","false");
-  }
-});
-productsButton.addEventListener("click",()=>{
-  const open=productsMenu.classList.toggle("open");
-  productsButton.setAttribute("aria-expanded",String(open));
-  if(open){
-    divisionMenu.classList.remove("open");
-    financialButton.setAttribute("aria-expanded","false");
-  }
-});
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-(()=>{
-  const overlay=document.getElementById("pageTransition");
-  if(!overlay)return;
-  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reducedMotion)return;
-  requestAnimationFrame(()=>overlay.classList.add("is-entering"));
-  overlay.addEventListener("animationend",event=>{
-    if(event.animationName==="rezxEnter"){
-      overlay.classList.remove("is-entering");
-      overlay.style.visibility="hidden";
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: #101010;
+      --silver: #d7d7d7;
+      --muted: #858585;
+      --line: rgba(255,255,255,.12);
     }
-  });
-  document.addEventListener("click",event=>{
-    const link=event.target.closest("a");
-    if(!link)return;
-    const href=link.getAttribute("href");
-    if(!href||href.startsWith("#")||href.startsWith("mailto:")||href.startsWith("tel:")||
-       link.target==="_blank"||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
-    const destination=new URL(href,window.location.href);
-    if(destination.origin!==window.location.origin||destination.href===window.location.href)return;
-    event.preventDefault();
-    overlay.classList.remove("is-entering");
-    overlay.style.visibility="visible";
-    void overlay.offsetWidth;
-    overlay.classList.add("is-leaving");
-    let navigated=false;
-    const navigate=()=>{
-      if(navigated)return;
-      navigated=true;
-      window.location.href=destination.href;
-    };
-    overlay.addEventListener("animationend",animationEvent=>{
-      if(animationEvent.animationName==="rezxExit")navigate();
-    },{once:true});
-    setTimeout(navigate,850);
-  });
-})();
-</script>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      background: var(--bg);
+      color: #fff;
+      font-family: 'Vazirmatn', sans-serif;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .ambient {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: rgba(180,180,180,.055);
+      filter: blur(130px);
+      top: 10%;
+      right: -260px;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Navigation */
+
+    .navbar {
+      position: fixed;
+      z-index: 100;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px;
+      border: 1px solid var(--line);
+      background: rgba(15,15,15,.88);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    .nav-link {
+      padding: 9px 17px;
+      border-radius: 30px;
+      color: #aaa;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #050505;
+      background: var(--silver);
+    }
+
+    .nav-brand {
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 2px;
+      padding: 0 15px;
+      color: white;
+    }
+
+    /* Hero */
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 130px 22px 80px;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: #999;
+      font-size: 12px;
+      letter-spacing: 5px;
+      margin-bottom: 30px;
+    }
+
+    .hero-logo {
+      font-size: clamp(75px, 17vw, 155px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 8px;
+      background: linear-gradient(135deg,#fff 15%,#777 50%,#eee 80%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 10px 40px rgba(255,255,255,.08));
+    }
+
+    .hero h1 {
+      font-size: clamp(19px,4vw,29px);
+      font-weight: 400;
+      color: #ddd;
+      margin-top: 30px;
+    }
+
+    .hero p {
+      max-width: 520px;
+      margin: 18px auto 0;
+      line-height: 2.2;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-actions {
+      margin-top: 38px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 27px;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      font-size: 13px;
+      transition: .25s;
+    }
+
+    .btn-primary {
+      background: var(--silver);
+      color: #080808;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      border-color: #aaa;
+    }
+
+    /* Sections */
+
+    .section {
+      padding: 110px 22px;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-label {
+      color: #888;
+      font-size: 11px;
+      letter-spacing: 3px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(25px,5vw,39px);
+      font-weight: 500;
+      color: #eee;
+    }
+
+    .about-text {
+      max-width: 700px;
+      color: #999;
+      line-height: 2.5;
+      margin-top: 28px;
+      font-size: 15px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg,transparent,var(--line),transparent);
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    /* Products */
+
+    .product-area {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(260px,1fr));
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .product {
+      background: linear-gradient(145deg,#141414,#090909);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 30px;
+      min-height: 210px;
+      transition: .3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product:hover {
+      transform: translateY(-5px);
+      border-color: rgba(255,255,255,.35);
+    }
+
+    .product-number {
+      color: #666;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .product h3 {
+      font-size: 23px;
+      font-weight: 600;
+      margin-top: 28px;
+    }
+
+    .product p {
+      color: #888;
+      font-size: 13px;
+      line-height: 2;
+      margin-top: 9px;
+    }
+
+    .product-link {
+      display: inline-block;
+      color: #ddd;
+      font-size: 13px;
+      margin-top: 25px;
+    }
+
+    /* Contact */
+
+    .contact {
+      text-align: center;
+      padding: 110px 22px;
+    }
+
+    .contact p {
+      color: #888;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    .contact .btn {
+      margin-top: 30px;
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 25px 20px;
+      text-align: center;
+      color: #666;
+      font-size: 11px;
+    }
+
+    /* Mobile */
+
+    @media(max-width:600px) {
+      .navbar {
+        top: 12px;
+        width: calc(100% - 16px);
+        gap: 0;
+        padding: 7px 3px;
+      }
+
+      .nav-link {
+        padding: 9px 10px;
+        font-size: 11px;
+      }
+
+      .nav-brand {
+        padding: 0 8px;
+        font-size: 17px;
+      }
+
+      .section {
+        padding: 80px 22px;
+      }
+
+      .hero {
+        min-height: 90vh;
+      }
+    }
+
+    @media(max-width:380px) {
+      .nav-link {
+        padding: 8px 7px;
+        font-size: 10px;
+      }
+
+      .nav-brand {
+        padding: 0 6px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="ambient"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+    <a class="nav-link active" href="#home">خانه</a>
+    <a class="nav-link" href="#about">درباره ما</a>
+    <a class="nav-brand" href="#home">REZX</a>
+
+    <a
+      class="nav-link"
+      href="https://rezarahnama7800.github.io/rx-konkur-new/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >کنکور</a>
+
+    <a class="nav-link" href="#contact">ارتباط</a>
+  </nav>
+
+  <main>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+
+        <div class="eyebrow">BEYOND THE LIMITS</div>
+
+        <div class="hero-logo">REZX</div>
+
+        <h1>قدرت در جریانه.</h1>
+
+        <p>
+          ما به ساختن چیزی فراتر از امروز فکر می‌کنیم؛
+          جایی که ایده، استراتژی و حرکت، آینده را شکل می‌دهند.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#products">
+            مشاهده محصولات
+          </a>
+
+          <a class="btn" href="#about">
+            بیشتر درباره REZX
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- About -->
+    <section class="section" id="about">
+
+      <div class="section-label">ABOUT REZX</div>
+
+      <h2 class="section-title">فراتر از یک نام.</h2>
+
+      <p class="about-text">
+        REZX با یک نگاه متفاوت به آینده شکل گرفته است.
+        هدف ما ایجاد و توسعه مجموعه‌ای از محصولات و پروژه‌هایی است
+        که بر پایه تفکر استراتژیک، نوآوری و حرکت مداوم ساخته می‌شوند.
+        ما محدودیت را نقطه پایان نمی‌دانیم؛ آن را نقطه شروع می‌دانیم.
+      </p>
+
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Products -->
+    <section class="section" id="products">
+
+      <div class="section-label">OUR ECOSYSTEM</div>
+
+      <h2 class="section-title">محصولات و پروژه‌ها</h2>
+
+      <div class="product-area">
+
+        <a
+          class="product"
+          href="https://rezarahnama7800.github.io/rx-konkur-new/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+
+          <div>
+            <div class="product-number">01 / EDUCATION</div>
+
+            <h3>RX KONKUR</h3>
+
+            <p>
+              سیستم برنامه‌ریزی، مدیریت و تحلیل مسیر کنکور.
+            </p>
+          </div>
+
+          <span class="product-link">
+            ورود به پلنر ←
+          </span>
+
+        </a>
+
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+
+      <div class="section-label">GET IN TOUCH</div>
+
+      <h2 class="section-title">در ارتباط باشیم.</h2>
+
+      <p>
+        برای ارتباط و همکاری با REZX از طریق تلگرام اقدام کنید.
+      </p>
+
+      <a
+        class="btn btn-primary"
+        href="https://t.me/REZX"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        ارتباط در تلگرام
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 REZX — قدرت در جریانه.
+  </footer>
+
+  <script>
+    const links = document.querySelectorAll(
+      '.navbar a.nav-link[href^="#"]'
+    );
+
+    links.forEach(link => {
+      link.addEventListener('click', () => {
+        links.forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+
 </body>
 </html>
